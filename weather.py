@@ -13,8 +13,9 @@ params={
     "timeTo":f"{tomorrow}T18:00:00",
     }
 r = requests.get(URL, params=params, timeout=15)
-
-r.raise_for_status()
+print(r.status_code, r.text)
+print("=====")
+print(r.raise_for_status())
 r = r.json()
 
 Wx = "天氣現象:"+r["records"]["location"][0]["weatherElement"][0]["time"][0]["parameter"]["parameterName"]
@@ -24,4 +25,3 @@ MinT = "最低溫:"+r["records"]["location"][0]["weatherElement"][2]["time"][0][
 MaxT = "最高溫:"+r["records"]["location"][0]["weatherElement"][4]["time"][0]["parameter"]["parameterName"]+"°C"
 msg = f"======{tomorrow}天氣預報======\n{Wx}\n{Pop}\n{CI}\n{MinT}\n{MaxT}"
 requests.post(WEBHOOK, json={"content": msg})
-print(res.status_code, res.text)
