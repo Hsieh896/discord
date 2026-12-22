@@ -1,7 +1,7 @@
 name: daily-weather
 on:
   schedule:
-    - cron: "0 23 * * *"   # UTC 23:00 = 台灣早上 7:00
+    - cron: "25 13 * * *"
   workflow_dispatch:
 jobs:
   run:
