@@ -24,3 +24,4 @@ MinT = "最低溫:"+r["records"]["location"][0]["weatherElement"][2]["time"][0][
 MaxT = "最高溫:"+r["records"]["location"][0]["weatherElement"][4]["time"][0]["parameter"]["parameterName"]+"°C"
 msg = f"======{tomorrow}天氣預報======\n{Wx}\n{Pop}\n{CI}\n{MinT}\n{MaxT}"
 requests.post(WEBHOOK, json={"content": msg})
+print(res.status_code, res.text)
