@@ -12,6 +12,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
+      - run: python exam.py
       - run: python weather.py
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
