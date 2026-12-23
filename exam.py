@@ -1,6 +1,6 @@
 from datetime import date, datetime, timedelta
 import requests
-WEBHOOK = os.environ["DISCORD_WEBHOOK"]
+WEBHOOK = os.environ["DISCORD_WEBHOOK_FOR_EXAM"]
 now = datetime.now().date()
 d2 = date(2028, 5, 20)
 diff = d2 - now
