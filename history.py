@@ -8,6 +8,7 @@ def run(playwright: Playwright) -> None:
     browser = playwright.chromium.launch(headless=True)
     context = browser.new_context()
     page = context.new_page()
+    page.on("requestfailed", lambda r: print("failed:", r.url))
     page.goto(
         "https://news.cts.com.tw/today_history",
         wait_until="domcontentloaded"
