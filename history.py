@@ -13,7 +13,7 @@ def run(playwright: Playwright) -> None:
         wait_until="domcontentloaded"
         )
 
-    page.locator(".today-history-gallery-card-overlay")
+    locators = page.locator(".today-history-gallery-card-overlay")
     texts = locators.all_inner_texts()
     newslist = []
     for x in range(min(3, len(texts))):
