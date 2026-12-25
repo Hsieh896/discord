@@ -12,7 +12,7 @@ def run(playwright: Playwright) -> None:
     locators = page.locator(".today-history-gallery-card-overlay")
     texts = locators.all_inner_texts()
     newslist = []
-    for x in range(3):
+    for x in range(min(3, len(texts))):
         ran = random.randrange(len(texts))
         wantappend = texts[ran]
         newslist.append(wantappend)
