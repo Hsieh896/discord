@@ -14,7 +14,7 @@ def run(playwright: Playwright) -> None:
         )
 
     locators = page.locator(".today-history-gallery-card-overlay")
-    locators.first.wait_for(state="attached", timeout=30000)
+    locators.first.wait_for(state="attached")
     texts = locators.all_inner_texts()
     print(texts)
     newslist = []
