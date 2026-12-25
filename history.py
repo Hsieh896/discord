@@ -7,7 +7,8 @@ WEBHOOK = os.environ["DISCORD_WEBHOOK_FOR_HISTORY"]
 def run(playwright: Playwright) -> None:
     browser = playwright.chromium.launch(headless=True)
     context = browser.new_context()
-    page = context.new_page()page.goto(
+    page = context.new_page()
+    page.goto(
         "https://news.cts.com.tw/today_history",
         wait_until="domcontentloaded"
         )
