@@ -21,8 +21,12 @@ def run(playwright: Playwright) -> None:
     for eachnews in newslist:
         eachnews = eachnews.replace("\n\n", "\n")
         string = f"{string}\n{eachnews}"
-    print(string)
-    requests.post(WEBHOOK, json={"content": string})
+    embed = {
+        "description": string,
+        "color": 0x5865F2
+        }
+
+    requests.post(WEBHOOK, json={"embeds": [embed]})
 
     # ---------------------
     context.close()
