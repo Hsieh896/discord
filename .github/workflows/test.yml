@@ -15,4 +15,4 @@ jobs:
       - run: pip install requests
       - run: pip install playwright
       - run: playwright install
-      - run: python history.py
+      - run: python test.py
