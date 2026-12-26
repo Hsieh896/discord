@@ -5,7 +5,7 @@ import os
 import requests
 WEBHOOK = os.environ["DISCORD_WEBHOOK_FOR_HISTORY"]
 def run(playwright: Playwright) -> None:
-    browser = playwright.chromium.launch(headless=False)
+    browser = playwright.chromium.launch(headless=True)
     context = browser.new_context()
     page = context.new_page()
     page.goto("https://www.go-calendar.com/history/events/12-26")
