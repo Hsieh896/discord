@@ -3,7 +3,7 @@ from playwright.sync_api import Playwright, sync_playwright, expect
 import random
 import os
 import requests
-WEBHOOK = "https://discord.com/api/webhooks/1585647781660328046/yM9fWiT2NKs5lJbLjHZuACfbX9WUk8XQIq5z2Ibrr92X_N_qLcoPhgTly6A7_aUDLSeM"
+WEBHOOK = os.environ["DISCORD_WEBHOOK_FOR_HISTORY"]
 def run(playwright: Playwright) -> None:
     browser = playwright.chromium.launch(headless=False)
     context = browser.new_context()
