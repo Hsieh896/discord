@@ -20,8 +20,4 @@ jobs:
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           CWA_API_KEY: ${{ secrets.CWA_API_KEY }}
-      - run: pip install playwright
-      - run: playwright install
-      - run: python history.py
-        env: 
-          DISCORD_WEBHOOK_FOR_HISTORY: ${{ secrets.DISCORD_WEBHOOK_FOR_HISTORY }}
+      
